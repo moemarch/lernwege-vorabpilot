@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lernwege · Diagnose-Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <img src="/assets/bkb-logo.svg" width="145" height="50" alt="Berufskolleg Brilon">
+      <span>Lernwege</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="demo-toolbar" aria-labelledby="demo-label">
+      <div>
+        <strong id="demo-label">Testkonten</strong>
+        <p class="hint" id="mode-hint">Fiktive Konten und simulierter Chat. Verwende Beispieldaten.</p>
+      </div>
+      <nav id="roles" class="roles" aria-label="Testkonto wählen"></nav>
+    </section>
+    <div id="message" role="status" aria-live="polite" hidden></div>
+
+    <div id="teacher-view" hidden>
+      <section class="heading">
+        <h1>Kompetenzraster freigeben</h1>
+        <p id="teacher-intro">Prüfe dein Raster und gib es für die Testklasse frei. Hier siehst du auch die abgeschlossenen Diagnosen.</p>
+      </section>
+      <div class="teacher-layout">
+        <section class="panel" aria-labelledby="import-heading">
+          <h2 id="import-heading">Raster hochladen und prüfen</h2>
+          <form id="upload">
+            <label for="file">Kompetenzraster</label>
+            <input id="file" type="file" accept=".xlsx,.csv" data-testid="rubric-file" required>
+            <p class="hint">Excel oder CSV · bis 5 MB</p>
+            <div class="actions">
+              <button type="submit" id="check">Raster prüfen</button>
+              <button type="button" id="example" class="secondary" data-testid="demo-example">Beispielraster prüfen</button>
+            </div>
+          </form>
+        </section>
+        <section class="panel" aria-labelledby="published-heading">
+          <h2 id="published-heading">Freigegebene Raster</h2>
+          <div id="teacher-assignments"></div>
+        </section>
+      </div>
+      <section id="report" class="panel" tabindex="-1" aria-label="Prüfergebnis" hidden>
+        <div id="inspection"></div>
+        <div id="release-controls" hidden>
+          <details id="version-options" hidden>
+            <summary>Vorhandenes Raster aktualisieren</summary>
+            <label for="existing-rubric">Raster für die neue Version auswählen</label>
+            <select id="existing-rubric"></select>
+          </details>
+          <button type="button" id="publish" data-testid="publish-rubric"></button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="results-heading">
+        <h2 id="results-heading">Diagnose-Ergebnisse</h2>
+        <div id="teacher-results" data-testid="teacher-results"></div>
+      </section>
+    </div>
+
+    <div id="student-view" hidden>
+      <section class="heading">
+        <h1 id="student-greeting">Deine Lernwege</h1>
+        <p>Starte einen Auftrag und beantworte die Fragen im Chat.</p>
+      </section>
+      <section class="panel" aria-labelledby="student-heading">
+        <h2 id="student-heading">Deine Aufträge</h2>
+        <div id="student-assignments"></div>
+      </section>
+      <section class="panel" id="diagnosis" aria-labelledby="diagnosis-title" hidden>
+        <h2 id="diagnosis-title"></h2>
+        <ol id="conversation" class="conversation" aria-label="Bisheriger Chatverlauf"></ol>
+        <div id="active-question">
+          <p id="question-number" class="hint"></p>
+          <p id="question" tabindex="-1" data-testid="chat-question"></p>
+          <form id="answer-form">
+            <label for="answer">Deine Antwort</label>
+            <textarea id="answer" data-testid="chat-answer" rows="4" maxlength="1800" required></textarea>
+            <button id="send" type="submit" data-testid="submit-answer">Antwort senden</button>
+          </form>
+        </div>
+        <div id="completion" data-testid="diagnosis-complete" hidden></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

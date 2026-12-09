@@ -1,0 +1,13 @@
+{
+  "name": "lernwege-microsoft-teamtest",
+  "private": true,
+  "scripts": {
+    "start": "node microsoft-trial.cjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "openid-client": "6.9.1"
+  }
+}

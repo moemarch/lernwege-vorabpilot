@@ -1,0 +1,77 @@
+@font-face{font-family:Ubuntu;src:url("/assets/ubuntu-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Ubuntu;src:url("/assets/ubuntu-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--blue:#02499d;--ink:#18334e;--muted:#4a6176;--line:#d5e1ec;--green:#73b548;background:#f3f7fb;color:var(--ink);font:17px/1.5 Ubuntu,system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+a{color:var(--blue)}
+.shell{width:min(1030px,100% - 32px);margin-inline:auto}
+.site-header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;gap:16px;min-height:80px;color:var(--blue);font-size:21px;font-weight:700}
+.header-inner img{display:block;width:145px;height:auto}
+.header-inner span{border-left:1px solid var(--line);padding-left:16px}
+main{padding:24px 0}
+.heading{background:var(--blue);color:white;border-left:6px solid var(--green);border-radius:14px;padding:24px clamp(16px,4vw,34px);margin-bottom:15px}
+h1{font-size:clamp(27px,5vw,41px);line-height:1.15;letter-spacing:-.025em}
+.heading p{margin-top:8px;max-width:60ch}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(15px,3vw,24px);margin-bottom:14px}
+label{display:block;font-weight:700;margin-bottom:8px}
+input,button{font:inherit}
+input[type=file]{display:block;max-width:100%;margin-bottom:6px}
+input::file-selector-button,button{border:0;border-radius:7px;padding:9px 13px;cursor:pointer;font-weight:700}
+input::file-selector-button{background:#e7f1fd;color:var(--blue);margin-right:8px}
+button{margin-top:12px;background:var(--blue);color:white}
+button:hover{background:#003873}
+button:disabled{opacity:.58;cursor:wait}
+:focus-visible{outline:3px solid #3a78c5;outline-offset:3px}
+.hint,footer{font-size:14px;color:var(--muted)}
+#message{margin-bottom:14px;padding:8px 10px;border-radius:8px;background:#e5f0ff}
+h2{font-size:24px}
+h3{font-size:18px;margin-top:12px}
+.subtitle{color:var(--muted);font-size:15px;margin-top:2px}
+ul{margin:6px 0 0;padding-left:23px}
+.errors{background:#fff0e8;color:#7a291a;border-left:4px solid #c96042;padding:8px 12px;margin-top:10px;border-radius:5px}
+.warnings{background:#fff7df;color:#604400;border-left:4px solid #b57e13;padding:8px 12px;margin-top:10px;border-radius:5px}
+.errors h3,.warnings h3{margin-top:0}
+.table-wrap{margin-top:13px;overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;min-width:750px;border-collapse:collapse;text-align:left;font-size:14px}
+th,td{padding:9px;vertical-align:top;border-right:1px solid var(--line)}
+th:last-child,td:last-child{border-right:0}
+th{background:#e6f0fb}
+td{border-top:1px solid var(--line);overflow-wrap:anywhere}
+td:first-child{font-weight:700}
+tr:nth-child(even) td{background:#f7fafd}
+@media(max-width:540px){.header-inner{min-height:64px;gap:10px;font-size:17px}.header-inner img{width:110px}.header-inner span{padding-left:10px}}
+.demo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:16px}
+#offline-note{flex-basis:100%;margin-top:-4px}
+.roles,.actions{display:flex;gap:8px;flex-wrap:wrap}
+.roles button{margin:0}
+.roles button[aria-pressed="false"],.secondary{background:#e7f1fd;color:var(--blue)}
+.roles button[aria-pressed="false"]:hover,.secondary:hover{background:#d2e5fb}
+.teacher-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+#upload,#teacher-assignments,#teacher-results,#student-assignments{margin-top:10px}
+#release-controls{margin-top:14px}
+#version-options{margin-top:8px}
+#version-options summary{cursor:pointer;display:list-item;color:var(--blue)}
+#version-options label{margin-top:8px}
+select,textarea{color:var(--ink);background:#fff;border:1px solid #a9bfd5;border-radius:7px;padding:8px;font:inherit}
+textarea{width:100%;resize:vertical}
+.assignment-list{list-style:none;margin:0;padding:0}
+.assignment-list li{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;justify-content:space-between;padding:8px 0}
+.assignment-list li+li,.result-card+.result-card{border-top:1px solid var(--line)}
+.assignment-list h3{margin:0}
+.assignment-list button{margin:0}
+.result-card{padding:10px 0 14px}
+.result-card h3{margin:0}
+.result-card table{min-width:540px}
+#diagnosis{border-top:4px solid var(--blue)}
+.conversation{display:grid;gap:10px;list-style:none;margin:14px 0;padding:0}
+.conversation:empty{display:none}
+.conversation li{padding:10px 12px;border-radius:8px;background:#edf4fc;overflow-wrap:anywhere;white-space:pre-wrap}
+.conversation li[data-speaker="student"]{background:#edf6e7;margin-left:clamp(0px,5%,34px)}
+#active-question{margin-top:12px}
+#question{font-weight:700;max-width:70ch;white-space:pre-line;overflow-wrap:anywhere}
+#answer-form{margin-top:14px}
+#completion{margin-top:13px;padding:12px 14px;border-left:4px solid var(--green);background:#f3f8ed;border-radius:5px}
+#completion h3{margin-top:0}
+@media(max-width:700px){.teacher-layout{grid-template-columns:1fr;gap:0}}
